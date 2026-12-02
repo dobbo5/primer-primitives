@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "format": "dtcg",
+      "files": ["src/tokens/base/color/light/light.json5"],
+      "modes": { "colorScheme": "light" }
+    },
+    {
+      "format": "dtcg",
+      "files": ["src/tokens/base/color/dark/dark.json5"],
+      "modes": { "colorScheme": "dark" }
+    },
+    {
+      "format": "dtcg",
+      "files": ["src/tokens/base/color/light/light.high-contrast.json5"],
+      "modes": { "colorScheme": "light", "contrast": "high" }
+    },
+    {
+      "format": "dtcg",
+      "files": ["src/tokens/base/color/dark/dark.high-contrast.json5"],
+      "modes": { "colorScheme": "dark", "contrast": "high" }
+    },
+    {
+      "format": "dtcg",
+      "files": [
+        "src/tokens/functional/color/bgColor.json5",
+        "src/tokens/functional/color/fgColor.json5"
+      ],
+      "extension": {
+        "key": "org.primer.overrides",
+        "entries": {
+          "light": { "colorScheme": "light" },
+          "dark": { "colorScheme": "dark" },
+          "light-high-contrast": { "colorScheme": "light", "contrast": "high" },
+          "dark-high-contrast": { "colorScheme": "dark", "contrast": "high" }
+        }
+      }
+    }
+  ],
+  "tiers": [
+    { "name": "base", "files": ["src/tokens/base/**"] },
+    { "name": "functional", "files": ["src/tokens/functional/**"] }
+  ],
+  "axes": [
+    { "name": "colorScheme", "modes": ["light", "dark"], "default": "light" },
+    { "name": "contrast", "modes": ["default", "high"], "default": "default" }
+  ],
+  "cssVariables": {
+    "pattern": "--{name}",
+    "separator": "-",
+    "emit": [{ "names": ["base.*"], "properties": [] }]
+  },
+  "storybook": {
+    "globals": [
+      { "modes": { "colorScheme": "light" }, "globals": { "colorScheme": "light" } },
+      { "modes": { "colorScheme": "dark" }, "globals": { "colorScheme": "dark" } },
+      {
+        "modes": { "colorScheme": "light", "contrast": "high" },
+        "globals": { "colorScheme": "light_high_contrast" }
+      },
+      {
+        "modes": { "colorScheme": "dark", "contrast": "high" },
+        "globals": { "colorScheme": "dark_high_contrast" }
+      }
+    ]
+  },
+  "roles": [
+    { "role": "background", "names": ["bgColor.*"] },
+    { "role": "text", "names": ["fgColor.*"] }
+  ],
+  "grammar": {
+    "separator": ".",
+    "patterns": [
+      {
+        "tier": "base",
+        "segments": [
+          { "name": "namespace", "values": ["base"] },
+          { "name": "category", "values": ["color"] },
+          { "name": "hue" },
+          { "name": "step", "optional": true }
+        ]
+      },
+      {
+        "tier": "functional",
+        "segments": [
+          { "name": "property", "values": ["bgColor", "fgColor"] },
+          { "name": "variant" },
+          { "name": "emphasis", "optional": true }
+        ]
+      }
+    ]
+  }
+}
