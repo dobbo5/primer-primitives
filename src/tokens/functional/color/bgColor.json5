@@ -57,7 +57,7 @@
         },
       },
     },
-    inset: {
+    sunken: {
       $value: '{bgColor.muted}',
       $type: 'color',
       $description: 'Inset background for recessed content areas like wells or sunken panels',
@@ -83,6 +83,12 @@
           rules: 'Use for visually recessed areas. Creates depth hierarchy. Suitable for input fields and wells.',
         },
       },
+    },
+    inset: {
+      $value: '{bgColor.sunken}',
+      $type: 'color',
+      $description: 'Inset background for recessed content areas like wells or sunken panels',
+      $deprecated: 'Use bgColor.sunken',
     },
     emphasis: {
       $value: '{base.color.neutral.12}',
