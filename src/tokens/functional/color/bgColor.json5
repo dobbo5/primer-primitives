@@ -57,7 +57,7 @@
         },
       },
     },
-    inset: {
+    sunken: {
       $value: '{bgColor.muted}',
       $type: 'color',
       $description: 'Inset background for recessed content areas like wells or sunken panels',
@@ -84,7 +84,13 @@
         },
       },
     },
-    emphasis: {
+    inset: {
+      $value: '{bgColor.sunken}',
+      $type: 'color',
+      $description: 'Inset background for recessed content areas like wells or sunken panels',
+      $deprecated: 'Use bgColor.sunken',
+    },
+    strong: {
       $value: '{base.color.neutral.12}',
       $type: 'color',
       $description: 'High-emphasis dark background for strong visual contrast',
@@ -105,6 +111,12 @@
           rules: 'Use for elements needing strong visual emphasis. Pair with fgColor.onEmphasis for text. Do NOT use for large areas.',
         },
       },
+    },
+    emphasis: {
+      $value: '{bgColor.strong}',
+      $type: 'color',
+      $description: 'High-emphasis dark background for strong visual contrast',
+      $deprecated: 'Use bgColor.strong',
     },
     inverse: {
       $value: '{base.color.neutral.12}',
